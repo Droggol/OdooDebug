@@ -1,4 +1,7 @@
-const browserAction = typeof browser == 'object' ? chrome.browserAction : chrome.action; // Browser compatibility
+// Prefer MV3 `action` API, fallback to legacy `browserAction` when needed.
+const browserAction =
+    (typeof chrome !== 'undefined' && (chrome.action || chrome.browserAction)) ||
+    (typeof browser !== 'undefined' && (browser.action || browser.browserAction));
 
 class onClickListener {
     constructor(callback) {
@@ -66,7 +69,9 @@ const adaptIcon = () => {
     });
 }
 
-browserAction.onClicked.addListener(new onClickListener((tab, click) => onClickActivateDebugMode(tab, click)));
+if (browserAction && browserAction.onClicked && browserAction.setIcon) {
+    browserAction.onClicked.addListener(new onClickListener((tab, click) => onClickActivateDebugMode(tab, click)));
+}
 chrome.tabs.onActivated.addListener(adaptIcon);
 chrome.tabs.onUpdated.addListener(adaptIcon);
 chrome.windows.onFocusChanged.addListener(adaptIcon);
