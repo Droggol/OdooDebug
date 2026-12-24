@@ -1,5 +1,5 @@
 <h1 align="center">
-    <img src="images/icons/off_64.png"/>
+    <img src="assets/icon.png"/>
     <div>Odoo Debug</div>
     <div>
         <a href="https://chrome.google.com/webstore/detail/odoo-debug/hmdmhilocobgohohpdpolmibjklfgkbi">
@@ -25,22 +25,35 @@
     </div>
 </h1>
 
-Minimal and fast extension to toggle debug mode of <a href="https://www.odoo.com">Odoo</a>. It can be used via mouse and keyboard shortcuts.
+Turn <a href="https://www.odoo.com">Odoo</a> debug mode (developer mode) on or off with one click or a keyboard shortcut.
 
 ## Installation
 - Install from <a href="https://chrome.google.com/webstore/detail/odoo-debug/hmdmhilocobgohohpdpolmibjklfgkbi">Chrome Web Store</a>
 - Install from <a href="https://addons.mozilla.org/en-US/firefox/addon/odoo-debug/">Firefox Add-ons</a>
 
-## How to use?
-#### Using mouse
-- Click on extension for normal debug.
-- Double click on extension for debug with assets.
+## How to use
+#### With the mouse
+- Click the icon to turn debug mode on. Click again to turn it off.
+- Double-click the icon for debug mode with assets.
 
-#### Using keyboard
-- Press `Ctrl + .` for normal debug.
-- Press `Ctrl + . (twice)` for debug with assets.
+*Tip: pin the icon to your toolbar so you can double-click it.*
 
-*Note: Use cmd ⌘ in mac*
+#### With the keyboard
+- Press `Ctrl` + `.` to turn debug mode on. Press it again to turn it off.
+- Quickly press `Ctrl` + `.` twice for debug mode with assets.
+
+*On Mac, use `⌘` instead of `Ctrl`. In Chrome on Mac, set the shortcut once at `chrome://extensions/shortcuts`.*
+
+## Development
+```
+src/      Extension code, the only folder that is shipped
+assets/   Images for this README and the store listings
+build.sh  Creates the Chrome and Firefox packages in dist/
+```
+
+Run `./build.sh`, then load the extension:
+- **Chrome:** open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked* and select `dist/chrome`.
+- **Firefox:** open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on* and select `dist/firefox/manifest.json`.
 
 ## Contributors
 <a href="https://github.com/Droggol/OdooDebug/graphs/contributors">
@@ -48,12 +61,12 @@ Minimal and fast extension to toggle debug mode of <a href="https://www.odoo.com
 </a>
 
 ## License
-Code licensed under [GNU Affero General Public License v3.0](LICENSE).
+Code licensed under [GNU General Public License v3.0](LICENSE).
 
 Emoji art supplied by <a href="http://emojione.com">EmojiOne</a>
 
 <a href="https://www.droggol.com">
-    <img src="images/logo.png" width="128" height="56"/>
+    <img src="assets/logo.svg" width="128" alt="Droggol"/>
 </a>
 
 ## Other Tools

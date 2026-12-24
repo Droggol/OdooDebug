@@ -1,20 +1,21 @@
 {
     "name": "Odoo Debug",
-    "version": "5.0",
+    "version": "5.2",
     "manifest_version": 2,
-    "description": "Minimal and fast extension to toggle debug mode of Odoo",
+    "description": "Turn Odoo debug mode (developer mode) on or off with one click or a keyboard shortcut.",
     "short_name": "Odoo Debug",
     "browser_action": {
-        "default_icon": "/images/icons/off_48.png",
-        "default_title": "- Click for normal debug \n- Double click for debug with assets"
+        "default_icon": "/icons/off_48.png",
+        "default_title": "Odoo Debug\nClick: debug on or off\nDouble-click: debug with assets",
+        "default_area": "navbar"
     },
     "incognito": "spanning",
     "background": {
         "scripts": ["background.js"]
     },
-    "permissions": ["tabs"],
+    "permissions": ["activeTab"],
     "icons": {
-        "48": "/images/icons/off_48.png"
+        "48": "/icons/off_48.png"
     },
     "commands": {
         "_execute_browser_action": {
@@ -30,9 +31,12 @@
     "web_accessible_resources": [
         "pageScript.js"
     ],
-    "applications": {
+    "browser_specific_settings": {
         "gecko": {
-            "id": "odoo-debug-extension@odoo.com"
+            "id": "odoo-debug-extension@odoo.com",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
         }
     }
 }
